@@ -2,6 +2,29 @@
 
 A reusable team of specialist agents for building Roblox games.
 
+## Install
+
+**Claude Cowork (desktop app):** download `roblox-dev-team.plugin` (from the repo's Releases page or from whoever shared it), open it in a Cowork chat, and press the accept/install button on the plugin preview.
+
+**Claude Code, from GitHub:**
+```
+/plugin marketplace add lelong71/roblox-dev-team
+/plugin install roblox-dev-team@roblox-dev-team-marketplace
+```
+
+**Claude Code, from a local clone (good for trying changes):**
+```
+git clone https://github.com/lelong71/roblox-dev-team.git
+claude --plugin-dir ./roblox-dev-team
+```
+
+Check `/plugin` (or `/agents`) afterward: you should see the nine agents and three skills. Agent names are prefixed with the plugin name, for example `roblox-dev-team:architect`.
+
+## Quick start
+1. Open your game folder (new empty folder, or an existing game repo).
+2. Start the lead: `claude --agent roblox-dev-team:producer` (Cowork: just talk to Claude in that folder).
+3. Say "set up a new Roblox game, an RPG called X" or "adopt this game". Later, say "where did we leave off?" to resume.
+
 ## Agents
 producer (lead), game-researcher, game-designer, architect, server-engineer, client-engineer, tools-engineer, qa-reviewer, monetization-specialist. In Claude Code and Cowork they appear prefixed with the plugin name, e.g. `roblox-dev-team:architect`.
 

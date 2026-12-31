@@ -1,0 +1,11 @@
+{
+  "name": "roblox-dev-team-marketplace",
+  "owner": { "name": "Long Le" },
+  "plugins": [
+    {
+      "name": "roblox-dev-team",
+      "source": "./",
+      "description": "A reusable team of specialist agents for building Roblox games, with project scaffold, adoption of existing games, and durable handoff."
+    }
+  ]
+}
