@@ -1,0 +1,7 @@
+{
+  "name": "roblox-dev-team",
+  "version": "0.1.0",
+  "description": "A reusable team of specialist agents (researcher, designer, architect, server/client/tools engineers, QA, monetization) for building Roblox games, with a one-step project scaffold and per-genre playbooks.",
+  "author": { "name": "Long Le" },
+  "keywords": ["roblox", "luau", "game-dev", "agents"]
+}
