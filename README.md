@@ -4,7 +4,7 @@ A reusable team of specialist agents for building Roblox games.
 
 ## Install
 
-**Claude Cowork (desktop app):** download `roblox-dev-team.plugin` (from the repo's Releases page or from whoever shared it), open it in a Cowork chat, and press the accept/install button on the plugin preview.
+**Claude Cowork (desktop app), no clone needed:** download the ready-made bundle [`roblox-dev-team.plugin`](https://github.com/lelong71/roblox-dev-team/releases/latest/download/roblox-dev-team.plugin) from the latest GitHub Release, open it in a Cowork chat, and press the accept/install button on the plugin preview.
 
 **Claude Code, from GitHub:**
 ```
@@ -49,3 +49,13 @@ Copy `skills/new-roblox-game/references/genres/_template.md` to a new file, fill
 
 ## Limits
 Agents cannot run Roblox Studio. Playtesting, map building, and assets stay with the human; agents track these in `docs/playtest-checklist.md`.
+
+## Releasing (maintainers)
+`dist/` is not committed; bundles are built by GitHub Actions.
+1. Edit the plugin, bump `version` in `.claude-plugin/plugin.json`, and add a `## <version>` entry to `CHANGELOG.md`.
+2. Optional local check/build: `python3 scripts/build.py` (needs `pip install pyyaml`). It validates frontmatter, versions, and scripts, and writes a git-ignored `dist/`.
+3. Push to `main`. The `build-bundle` workflow validates and builds; download the bundle from the run's Artifacts to test it.
+4. To publish: `git tag v<version> && git push --tags`. The `release` workflow builds the bundle and attaches `roblox-dev-team-<version>.plugin` and `roblox-dev-team.plugin` to a GitHub Release. The Install link above always points at the latest release.
+
+## License
+MIT. See `LICENSE`. Changes are listed in `CHANGELOG.md`.

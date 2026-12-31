@@ -1,0 +1,36 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install pyyaml
+      - name: Build bundle
+        run: python3 scripts/build.py
+      - name: Check tag matches plugin version
+        run: |
+          VER=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "${GITHUB_REF_NAME}" != "v${VER}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match plugin version v${VER}"; exit 1
+          fi
+          echo "VER=${VER}" >> "$GITHUB_ENV"
+      - name: Extract release notes from CHANGELOG
+        run: awk -v v="${VER}" '$0 ~ "^## v?"v {f=1; next} /^## /{f=0} f' CHANGELOG.md > notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/roblox-dev-team-${VER}.plugin" "dist/roblox-dev-team.plugin" \
+            --title "roblox-dev-team ${VER}" --notes-file notes.md
